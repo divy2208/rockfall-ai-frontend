@@ -22,23 +22,16 @@ export default function Dashboard() {
       
       <div className="relative z-10 p-6 space-y-6 animate-fade-in">
       {/* Risk Level Overview */}
-      <section>
-        <h2 className="text-2xl font-semibold text-foreground mb-6">
-          Current Risk Assessment
-        </h2>
-        <RiskLevelCards />
-      </section>
-
-      {/* Main Monitoring Section */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <LiveMonitoringChart />
-        <AlertsPanel />
-      </section>
+      
 
       {/* Secondary Monitoring */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <ForecastMapPreview />
         <WeatherConditions />
+      </section>
+
+      <section>
+        <LiveMonitoringChart />
       </section>
 
       {/* Sensor Network Status */}
@@ -94,6 +87,22 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
+
+      <section>
+        <RiskLevelCards />
+      </section>
+
+
+      {/* Main Monitoring Section */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <AlertsPanel />
+      </section>
+
+      
+
+      
+
+      
       </div>
     </div>
   );

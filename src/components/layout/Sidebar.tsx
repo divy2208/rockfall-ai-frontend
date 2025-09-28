@@ -1,15 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { 
-  BarChart3, 
+  BarChart3,
+  BrainCog, 
   TrendingUp, 
   AlertTriangle, 
   Users, 
-  Menu,
-  X,
   Mountain,
   FileText,
-  MountainSnow
+  MountainSnow,
 } from "lucide-react";
 
 import {
@@ -21,12 +20,11 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarTrigger,
-  useSidebar,
 } from "@/components/ui/sidebar";
 
 const navigationItems = [
   { title: "Dashboard", url: "/", icon: BarChart3 },
+  { title: "Predict Rockfall", url: "/rockfall-predictor", icon: BrainCog },
   { title: "Forecasts", url: "/forecasts", icon: TrendingUp },
   { title: "Alerts", url: "/alerts", icon: AlertTriangle },
   { title: "Recent Rockfall", url: "/recent-rockfall", icon: FileText },
@@ -36,10 +34,16 @@ const navigationItems = [
 ];
 
 export function AppSidebar() {
-  const { state } = useSidebar();
   const location = useLocation();
   const currentPath = location.pathname;
-  const collapsed = state === "collapsed";
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    const timerId = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timerId);
+  }, []);
 
   const isActive = (path: string) => {
     if (path === "/") return currentPath === "/";
@@ -55,34 +59,29 @@ export function AppSidebar() {
 
   return (
     <Sidebar
-      className={`${collapsed ? "w-16" : "w-72"} transition-all duration-300 border-r border-border/50`}
-      collapsible="icon"
+      className="w-72 border-r border-border/50"
     >
-      <SidebarContent className="bg-sidebar-background/95 backdrop-blur-sm">
-        {/* Header */}
+      <SidebarContent className="bg-sidebar-background/95 backdrop-blur-sm flex flex-col">
         <div className="p-6 border-b border-border/50">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
-              <Mountain className="h-6 w-6 text-primary" />
+              <Mountain className="h-6 w-6 text-primary flex-shrink-0" />
             </div>
-            {!collapsed && (
-              <div>
-                <h2 className="text-lg font-semibold text-foreground">
-                  Rockfall
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Prediction System
-                </p>
-              </div>
-            )}
+            <div>
+              <h2 className="text-lg font-semibold text-foreground">
+                RawkEye
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                AI Based Monitoring
+              </p>
+            </div>
           </div>
         </div>
 
-        <SidebarGroup className="flex-1">
+        <SidebarGroup className="flex-1 overflow-y-auto">
           <SidebarGroupLabel className="text-muted-foreground uppercase text-xs font-medium tracking-wider px-6 py-4">
-            {!collapsed && "Navigation"}
+            Navigation
           </SidebarGroupLabel>
-
           <SidebarGroupContent>
             <SidebarMenu className="space-y-2 px-3">
               {navigationItems.map((item) => (
@@ -94,7 +93,7 @@ export function AppSidebar() {
                       className={`${getNavClass(item.url)} rounded-lg px-4 py-3 flex items-center gap-3 text-sm font-medium`}
                     >
                       <item.icon className="h-5 w-5 flex-shrink-0" />
-                      {!collapsed && <span>{item.title}</span>}
+                      <span>{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -103,18 +102,22 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* Footer */}
         <div className="p-6 border-t border-border/50">
-          <div className="text-xs text-muted-foreground">
-            {!collapsed && (
-              <>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-success animate-pulse"></div>
-                  <span>System Online</span>
-                </div>
-                <div>Last Update: {new Date().toLocaleTimeString()}</div>
-              </>
-            )}
+          <div className="text-xs text-muted-foreground space-y-2 flex flex-col items-center">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+              <span>System Online</span>
+            </div>
+            <div>
+              <span className="font-semibold text-foreground">
+                {currentTime.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}
+              </span>
+            </div>
+            <div>
+              <span>
+                {currentTime.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+              </span>
+            </div>
           </div>
         </div>
       </SidebarContent>

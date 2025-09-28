@@ -17,10 +17,10 @@ All colors MUST be HSL. */
     --popover: 220 15% 10%;
     --popover-foreground: 0 0% 95%;
 
-    /* Vibrant glowing orange primary */
-    --primary: 20 95% 55%;
-    --primary-foreground: 220 15% 8%;
-    --primary-glow: 20 100% 65%;
+    /* Vibrant glowing lime primary */
+    --primary: 90 95% 55%;           /* Changed from 20 (orange) to 90 (lime) */
+    --primary-foreground: 220 15% 8%; /* No change needed, high contrast */
+    --primary-glow: 90 100% 60%;      /* Updated glow to match the new lime */
 
     --secondary: 220 15% 20%;
     --secondary-foreground: 0 0% 90%;

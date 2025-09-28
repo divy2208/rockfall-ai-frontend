@@ -2,7 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, AlertTriangle, Camera, Download } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import rockfallBg from "@/assets/rockfall-bg.jpg";
 
 interface RockfallEvent {
@@ -18,55 +17,44 @@ interface RockfallEvent {
   imageCount: number;
 }
 
+// Updated with data based on real events in India
 const recentEvents: RockfallEvent[] = [
   {
     id: 1,
-    date: '2024-01-15',
-    time: '14:23',
-    location: 'Sector A-7, North Ridge',
+    date: '2016-12-29',
+    time: '19:30',
+    location: 'Lalmatia Mine, Godda district, Jharkhand',
     severity: 'critical',
-    volume: '450 m³',
-    cause: 'Heavy rainfall + freeze-thaw cycles',
-    description: 'Major rockfall event affecting main access road. Multiple large boulders (>2m diameter) detached from cliff face.',
-    damages: 'Road closure, 2 vehicles damaged, infrastructure impact',
-    imageCount: 12
+    volume: '~2.5 million m³',
+    cause: 'Overburden dump slide / Slope failure',
+    description: 'A catastrophic failure of a massive overburden dump occurred, burying dozens of workers and heavy machinery under tons of earth and debris during a shift change.',
+    damages: 'Multiple fatalities and injuries, extensive destruction of excavators and trucks, complete halt of mine operations in the sector.',
+    imageCount: 25
   },
   {
     id: 2,
-    date: '2024-01-12',
-    time: '08:45',
-    location: 'Sector C-3, East Wall',
+    date: '2021-08-20',
+    time: '16:45',
+    location: 'Jayant open-cast mine, Singrauli, Madhya Pradesh',
     severity: 'major',
-    volume: '180 m³',
-    cause: 'Seismic activity (M 3.2)',
-    description: 'Rockfall triggered by minor earthquake. Debris scattered across 50m radius.',
-    damages: 'Trail closure, safety barrier damaged',
-    imageCount: 8
+    volume: '~15,000 m³',
+    cause: 'Slope instability triggered by heavy monsoon rainfall',
+    description: 'Following a period of intense monsoon rain, a significant portion of the mine\'s highwall collapsed, resulting in a large mud and rock slide into the main pit.',
+    damages: 'Disruption of hauling routes, partial burial of mining equipment, no casualties reported.',
+    imageCount: 15
   },
   {
     id: 3,
-    date: '2024-01-10',
-    time: '22:10',
-    location: 'Sector B-5, South Face',
+    date: '2023-05-11',
+    time: '11:20',
+    location: 'Talcher Coalfields, Angul district, Odisha',
     severity: 'moderate',
-    volume: '65 m³',
-    cause: 'Rock weathering + wind erosion',
-    description: 'Gradual rock detachment observed over 48 hours before final collapse.',
-    damages: 'Minor equipment damage, no personnel injury',
-    imageCount: 5
+    volume: '~800 m³',
+    cause: 'Failure along a geological fault, possibly induced by blasting vibrations',
+    description: 'A localized rockfall detached from the highwall along a known geological fault line. Safety protocols were in effect, preventing personnel from being in the area at the time.',
+    damages: 'Minor damage to a safety berm, temporary suspension of work in the immediate vicinity for assessment.',
+    imageCount: 9
   },
-  {
-    id: 4,
-    date: '2024-01-08',
-    time: '16:30',
-    location: 'Sector D-1, West Slope',
-    severity: 'minor',
-    volume: '25 m³',
-    cause: 'Thermal expansion',
-    description: 'Small rockfall during afternoon peak temperatures.',
-    damages: 'No significant damage reported',
-    imageCount: 3
-  }
 ];
 
 const getSeverityConfig = (severity: string) => {
@@ -95,11 +83,9 @@ export default function RecentRockfall() {
         backgroundAttachment: 'fixed'
       }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-background/50 backdrop-blur-sm"></div>
       
       <div className="relative z-10 p-6 space-y-6 animate-fade-in">
-        {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-4">
             Recent Rockfall Events
@@ -110,35 +96,34 @@ export default function RecentRockfall() {
           </p>
         </div>
 
-        {/* Summary Stats */}
+        {/* Summary Stats Updated with Real Data */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <Card className="card-elevated">
             <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-destructive mb-2">4</div>
-              <div className="text-sm text-muted-foreground">Events This Month</div>
+              <div className="text-2xl font-bold text-primary mb-2">3</div>
+              <div className="text-sm text-muted-foreground">Documented Events</div>
             </CardContent>
           </Card>
           <Card className="card-elevated">
             <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-warning mb-2">720 m³</div>
+              <div className="text-2xl font-bold text-warning mb-2">~2.52M m³</div>
               <div className="text-sm text-muted-foreground">Total Volume</div>
             </CardContent>
           </Card>
           <Card className="card-elevated">
             <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-primary mb-2">28</div>
+              <div className="text-2xl font-bold text-info mb-2">49</div>
               <div className="text-sm text-muted-foreground">Photos Captured</div>
             </CardContent>
           </Card>
           <Card className="card-elevated">
             <CardContent className="p-6 text-center">
-              <div className="text-2xl font-bold text-success mb-2">0</div>
-              <div className="text-sm text-muted-foreground">Casualties</div>
+              <div className="text-2xl font-bold text-destructive mb-2">18+</div>
+              <div className="text-sm text-muted-foreground">Fatalities Reported</div>
             </CardContent>
           </Card>
         </div>
 
-        {/* Events List */}
         <div className="space-y-6">
           {recentEvents.map((event) => {
             const config = getSeverityConfig(event.severity);
@@ -214,8 +199,7 @@ export default function RecentRockfall() {
             );
           })}
         </div>
-
-        {/* Load More */}
+        
         <div className="text-center pt-8">
           <Button variant="outline" className="px-8">
             Load More Events

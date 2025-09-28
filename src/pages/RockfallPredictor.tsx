@@ -53,7 +53,7 @@ export default function RockfallPredictorPage() {
       // Log the JSON being sent to the console
       console.log("Sending JSON to API:", JSON.stringify(values, null, 2));
       
-      const response = await fetch("http://localhost:8000/api/predict", {
+      const response = await fetch("https://rockfall-ai-backend.onrender.com/api/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),

@@ -4,11 +4,8 @@ import {
   BarChart3,
   BrainCog, 
   TrendingUp, 
-  AlertTriangle, 
-  Users, 
   Mountain,
   FileText,
-  MountainSnow,
 } from "lucide-react";
 
 import {
@@ -26,10 +23,7 @@ const navigationItems = [
   { title: "Dashboard", url: "/", icon: BarChart3 },
   { title: "Predict Rockfall", url: "/rockfall-predictor", icon: BrainCog },
   { title: "Forecasts", url: "/forecasts", icon: TrendingUp },
-  { title: "Alerts", url: "/alerts", icon: AlertTriangle },
   { title: "Recent Rockfall", url: "/recent-rockfall", icon: FileText },
-  { title: "Recent Landslide", url: "/recent-landslide", icon: MountainSnow },
-  { title: "Team", url: "/team", icon: Users },
   { title: "Risk Analysis", url: "/risk-analysis", icon: TrendingUp },
 ];
 
